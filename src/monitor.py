@@ -1,22 +1,37 @@
-import shutil
-import os
+import psutil
 
-print("-----Server Health Monitor----")
+def check_cpu():
+    cpu=psutil.cpu_percent(interval=1)
 
-#Disk Monitoring
-disk= shutil.disk_usage("/")
-disk_usage=(disk.used / disk.total)*100
-#shutil.disk_usage("/") : retrive filesystem usage
+    print(f"CPU Usage: {cpu}%")
 
-print(f"Disk Usage: {disk_usage: .2f}%")
+    if cpu>80 :
+        print("Warning: High CPU usage !")
+    else:
+        print("CPU is normal")
 
-if disk_usage > 80 :
-    print("Warning : High disk usage !")
-else :
-    print("Disk usage is normal")
+def check_memory():
+    memory=psutil.virtual_memory()
 
-#CPU Monitoring
-cpu_count=os.cpu_count()
-#os.cpu_count(): return number od logical CPUs available 
+    print(f"RAM Usage: {memory.percent}%")
 
-print(f"Available CPUs : {cpu_count}")
+    if memory.percent>80 :
+        print("Warning: High RAM usage !")
+    else:
+        print("RAM is normal")
+
+def check_disk():
+    disk=psutil.disk_usage("/")
+
+    print(f"Disk Usage: {disk.percent}%")
+
+    if disk.percent>80 :
+        print("Warning: High Disk usage !")
+    else:
+        print("Disk is normal")
+
+print("----- Server health monitor ---------")
+
+check_cpu()
+check_memory()
+check_disk()
